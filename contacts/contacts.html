@@ -1366,44 +1366,148 @@ html { scrollbar-gutter: stable; }
   /* ---------- контакты: без левого меню, по центру ---------- */
   .ct-wrap { max-width: 1120px; margin: 0 auto; }
   .ct-crumbs { margin: 0 0 14px 4px !important; padding-top: 6px; }
-  .ct-top { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 16px; align-items: stretch; }
-  .ct-info { display: flex; flex-direction: column; justify-content: center; padding: 10px 30px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, #123a7a 0%, #0b1b45 100%); box-shadow: 0 14px 34px rgba(11,27,69,.25); }
-  .ct-info__row { display: flex; gap: 16px; align-items: center; padding: 22px 0; }
-  .ct-info__row + .ct-info__row { border-top: 1px solid rgba(255,255,255,.22); }
-  .ct-info__ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.14); }
-  .ct-info__ico svg { width: 22px; height: 22px; }
-  .ct-info__val { font-size: 17px; line-height: 1.45; font-weight: 700; color: #fff; }
-  a.ct-info__val:hover { text-decoration: underline; }
-  .ct-map { padding: 8px; overflow: hidden; min-height: 320px; }
-  .ct-map iframe { display: block; width: 100%; height: 100%; min-height: 320px; border: 0; border-radius: 14px; }
-  .ct-formcard { max-width: 860px; margin: 0 auto; padding: 32px 36px 34px; }
-  .ct-formcard h2 { text-align: center; font-size: 24px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); margin: 0 0 8px; }
-  .ct-formcard__lead { text-align: center; font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); font-weight: 500; margin: 0 auto 24px; max-width: 520px; }
-  .ct-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .ct-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .ct-field--full { grid-column: 1 / -1; }
-  .ct-field label { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
-  .ct-field label i { color: var(--red); font-style: normal; }
-  .ct-field input, .ct-field select, .ct-field textarea { width: 100%; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
-  .ct-field textarea { min-height: 120px; resize: vertical; }
-  .ct-field input:focus, .ct-field select:focus, .ct-field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
-  .ct-actions { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 6px; }
-  .ct-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 240px; padding: 14px 30px; background: var(--red); color: #fff; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer; transition: background .2s, transform .2s; }
-  .ct-submit:hover { background: var(--red-hov); transform: translateY(-1px); }
-  .ct-submit svg { width: 17px; height: 17px; }
-  .ct-note { text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); font-weight: 500; }
 
   @media (max-width: 1080px) {
-    .lib-cards, .ct-top { grid-template-columns: 1fr; }
+    .lib-cards { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .ai-doc { flex-direction: column; align-items: flex-start; }
-    .ct-form { grid-template-columns: 1fr; }
-    .ct-formcard { padding: 24px 20px; }
   }
 </style>
 <style id="info-noside">:root { --side-w: 0px; --side-gap: 0px; } .main { margin-left: 0 !important; zoom: 1; padding-left: 20px; padding-right: 20px; }
 @media (max-width: 860px) { .main { padding-top: calc(var(--header-h) + var(--header-top) + 16px) !important; padding-left: 16px; padding-right: 16px; } }</style>
+<style id="ct2">
+  /* ---------- «Контакты»: новая вёрстка ---------- */
+  .ct-wrap { max-width: 1120px; margin: 0 auto; }
+  .ct-crumbs { margin: 0 0 14px 4px !important; padding-top: 6px; }
+  .cx-introrow { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; align-items: center !important; }
+  .cx-introlead { margin: 0; font-size: 16px; line-height: 1.65; font-weight: 500; color: var(--ink-soft); max-width: 640px; }
+  @media (max-width: 1080px) { .cx-introrow { grid-template-columns: 1fr !important; } }
+
+  .cx-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 18px; align-items: stretch; }
+  .cx-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+  /* тёмная карточка с контактами */
+  .cx-contact { position: relative; overflow: hidden; padding: 12px 30px; border-radius: 22px; color: #fff; background: linear-gradient(160deg, #143f86 0%, #0b1b45 100%); box-shadow: 0 16px 38px rgba(11,27,69,.26); }
+  .cx-contact::before { content: ""; position: absolute; right: -70px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(225,29,42,.55), rgba(225,29,42,0) 68%); pointer-events: none; }
+  .cx-contact::after { content: ""; position: absolute; right: -36px; top: -36px; width: 130px; height: 130px; border-radius: 50%; border: 18px solid rgba(255,255,255,.06); pointer-events: none; }
+  .cx-row { position: relative; z-index: 1; display: flex; gap: 18px; align-items: flex-start; padding: 24px 0; }
+  .cx-row + .cx-row { border-top: 1px solid rgba(255,255,255,.18); }
+  .cx-ico { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.13); }
+  .cx-ico svg { width: 22px; height: 22px; }
+  .cx-row__body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+  .cx-label { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+  .cx-label--dark { color: var(--red); }
+  .cx-val { font-style: normal; font-size: 19px; line-height: 1.4; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+  .cx-val--link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .cx-pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); cursor: pointer; transition: background .2s, border-color .2s, color .2s; text-decoration: none; }
+  .cx-pill svg { width: 14px; height: 14px; flex: none; }
+  .cx-pill:hover { background: rgba(255,255,255,.26); }
+  .cx-pill--light { color: var(--ink); background: #fff; border-color: var(--line); }
+  .cx-pill--light:hover { background: #fff; border-color: var(--red); color: var(--red); }
+
+  /* реквизиты */
+  .cx-req { padding: 22px 26px 24px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cx-req__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .cx-req__head .cx-pill { margin: 0; }
+  .cx-req__name { margin: 0 0 14px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+  .cx-req__list { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 34px; margin: 0; }
+  .cx-req__list dt { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+  .cx-req__list dd { margin: 2px 0 0; font-size: 15.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* форма */
+  .cx-formcard { padding: 34px 36px 32px; scroll-margin-top: 120px; }
+  .cx-formcard h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); }
+  .cx-formcard__lead { margin: 0 0 22px; font-size: 15.5px; line-height: 1.6; font-weight: 500; color: var(--ink-soft); }
+  .cx-topics { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+  .cx-topics legend { padding: 0; margin-bottom: 9px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .cx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cx-chip { position: relative; cursor: pointer; }
+  .cx-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .cx-chip span { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); transition: background .2s, color .2s, border-color .2s, box-shadow .2s; }
+  .cx-chip:hover span { border-color: rgba(225,29,42,.45); color: var(--ink); }
+  .cx-chip input:checked + span { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 6px 16px rgba(225,29,42,.28); }
+  .cx-chip input:focus-visible + span { outline: 3px solid var(--red-soft); outline-offset: 2px; }
+
+  .cx-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+  .cx-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .cx-field--full { grid-column: 1 / -1; }
+  .cx-field label { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .cx-field label i { color: var(--red); font-style: normal; }
+  .cx-opt { font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .cx-field input, .cx-field textarea { width: 100%; font: inherit; font-size: 15.5px; font-weight: 500; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .cx-field textarea { min-height: 132px; resize: vertical; line-height: 1.5; }
+  .cx-field input:focus, .cx-field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+  .cx-field input[aria-invalid="true"], .cx-field textarea[aria-invalid="true"] { border-color: var(--red); background: #fff8f8; }
+  .cx-err { min-height: 0; font-size: 12.5px; line-height: 1.4; font-weight: 600; color: var(--red); }
+  .cx-err:empty { display: none; }
+  .cx-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .cx-consent { margin-top: 18px; }
+  .cx-check { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--ink-soft); cursor: pointer; }
+  .cx-check input { flex: none; width: 19px; height: 19px; margin: 1px 0 0; accent-color: var(--red); cursor: pointer; }
+  .cx-check a, .cx-policy a, .cx-state a { color: var(--red); text-decoration: underline; text-underline-offset: 2px; }
+  .cx-check i { color: var(--red); font-style: normal; }
+  .cx-consent .cx-err { display: block; margin: 6px 0 0 30px; }
+  .cx-consent .cx-err:empty { display: none; }
+
+  .cx-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px; }
+  .cx-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; padding: 15px 32px; background: var(--red); color: #fff; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer; text-decoration: none; box-shadow: 0 10px 24px rgba(225,29,42,.28); transition: background .2s, transform .2s, box-shadow .2s; }
+  .cx-submit:hover { background: var(--red-hov); transform: translateY(-1px); }
+  .cx-submit svg { width: 17px; height: 17px; }
+  .cx-submit[disabled] { opacity: .7; cursor: progress; transform: none; }
+  .cx-state a.cx-submit { color: #fff; text-decoration: none; }
+  .cx-submit--sm { min-width: 0; padding: 12px 24px; font-size: 14.5px; }
+  .cx-note { margin: 0; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: var(--ink-soft); }
+  .cx-note:empty { display: none; }
+  .cx-note.is-err { color: var(--red); }
+  .cx-policy { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 500; color: var(--muted); }
+
+  .cx-state { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 0 4px; outline: none; }
+  .cx-state[hidden] { display: none; }
+  .cx-state__ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--red-soft); color: var(--red); margin-bottom: 8px; }
+  .cx-state--ok .cx-state__ico { background: rgba(22,163,74,.12); color: #16a34a; }
+  .cx-state__ico svg { width: 28px; height: 28px; }
+  .cx-state h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+  .cx-state p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.65; font-weight: 500; color: var(--ink-soft); }
+  .cx-state__btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 6px; }
+  .cx-state .cx-pill { margin-top: 0; }
+  .cx-back { background: none; border: 0; padding: 6px 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
+  .cx-back:hover { color: var(--red); }
+
+  /* карта */
+  .cx-mapcard { padding: 22px 22px 22px; }
+  .cx-mapcard__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 6px 16px; }
+  .cx-mapcard h2 { margin: 0 0 2px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+  .cx-mapcard p { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink-soft); }
+  .cx-mapcard .cx-pill { margin: 0; flex: none; }
+  .cx-map { overflow: hidden; border-radius: 16px; background: #e8edf3; }
+  .cx-map iframe { display: block; width: 100%; height: 400px; border: 0; }
+
+  .cx-toast { position: fixed; left: 50%; bottom: 32px; z-index: 99998; transform: translate(-50%, 20px); padding: 12px 22px; border-radius: 999px; background: #1a1a1a; color: #fff; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+  .cx-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1080px) {
+    .cx-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .cx-formcard { padding: 26px 20px 24px; }
+    .cx-fields { grid-template-columns: 1fr; }
+    .cx-contact { padding: 6px 22px; }
+    .cx-req { padding: 20px 20px 22px; }
+    .cx-req__list { grid-template-columns: repeat(2, auto); }
+    .cx-submit { width: 100%; }
+    .cx-mapcard { padding: 16px; }
+    .cx-mapcard__head { flex-direction: column; align-items: flex-start; margin: 0 2px 14px; }
+    .cx-map iframe { height: 320px; }
+  }
+</style>
+<style id="legal-line-css">
+  .legal-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 44px auto 6px; padding: 18px 12px 0; max-width: 1120px; border-top: 1px solid rgba(20,22,28,.10); font-size: 13px; line-height: 1.5; font-weight: 500; color: #6b7280; }
+  .legal-line a { color: #4b5260; text-decoration: none; border-bottom: 1px solid rgba(20,22,28,.18); }
+  .legal-line a:hover { color: #E11D2A; border-bottom-color: #E11D2A; }
+</style>
 </head>
 <body>
 
@@ -1475,78 +1579,228 @@ html { scrollbar-gutter: stable; }
 
     <section class="pd-intro" aria-labelledby="ct-title">
       <div class="pd-intro__label">Контакты</div>
-      <div class="pd-intro__row">
+      <div class="pd-intro__row cx-introrow">
         <h1 id="ct-title">Контакты</h1>
+        <p class="cx-introlead">Подскажем по капсулам, упаковочным материалам, оборудованию и активным ингредиентам. Позвоните, напишите на почту или оставьте сообщение в форме — ответим в ближайшее время.</p>
       </div>
     </section>
 
-    <section class="pd-block ct-top" aria-label="Адрес и карта">
-      <div class="ct-info">
-        <div class="ct-info__row"><span class="ct-info__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div class="ct-info__val">Россия, 129085<br>Москва, проспект Мира, д.&nbsp;95, офис&nbsp;51</div></div>
-        <div class="ct-info__row"><span class="ct-info__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a class="ct-info__val" href="tel:+74951475702">+7 (495) 147-57-02</a></div>
-        <div class="ct-info__row"><span class="ct-info__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a class="ct-info__val" href="mailto:info@medbiopack.ru">info@medbiopack.ru</a></div>
-      </div>
-      <div class="pd-card ct-map">
-        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.635278%2C55.807444&amp;z=16&amp;pt=37.635278%2C55.807444%2Cpm2rdm" title="Карта: Москва, проспект Мира, д. 95" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-    </section>
+    <section class="pd-block cx-grid" aria-label="Контакты и форма обратной связи">
 
-    <section class="pd-block" aria-labelledby="ct-form-t">
-      <div class="pd-card ct-formcard">
-        <h2 id="ct-form-t">Форма обратной связи</h2>
-        <p class="ct-formcard__lead">Свяжитесь с нами по любому интересующему Вас вопросу и мы ответим в самое ближайшее время</p>
-        <form class="ct-form" id="ctForm" novalidate>
-          <div class="ct-field"><label for="ct-name">Имя <i>*</i></label><input id="ct-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="ct-field"><label for="ct-email">E-mail <i>*</i></label><input id="ct-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="ct-field"><label for="ct-phone">Телефон</label><input id="ct-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="ct-field"><label for="ct-topic">Тема</label>
-            <select id="ct-topic" name="topic">
-              <option>Капсулы</option>
-              <option>Оборудование</option>
-              <option>Упаковочные материалы</option>
-              <option>Активные ингредиенты</option>
-            </select></div>
-          <div class="ct-field ct-field--full"><label for="ct-msg">Сообщение <i>*</i></label><textarea id="ct-msg" name="message" required></textarea></div>
-          <div class="ct-consent"><label class="ct-check"><input type="checkbox" id="ct-consent" name="consent" required><span>Я даю согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> <i>*</i></span></label></div>
-          <div class="ct-actions">
-            <button class="ct-submit" type="submit">Отправить <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button>
-            <p class="ct-note" id="ctNote" role="status" aria-live="polite">Откроется ваша почтовая программа с готовым письмом.</p>
+      <div class="cx-side">
+        <div class="cx-contact">
+          <div class="cx-row">
+            <span class="cx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div class="cx-row__body">
+              <span class="cx-label">Адрес</span>
+              <address class="cx-val">129085, Москва,<br>проспект Мира, д.&nbsp;95, офис&nbsp;51</address>
+              <a class="cx-pill" href="https://yandex.ru/maps/?pt=37.635278%2C55.807444&amp;z=16&amp;l=map" target="_blank" rel="noopener">Открыть на Яндекс Картах <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M9 4h11v11"/></svg></a>
+            </div>
+          </div>
+          <div class="cx-row">
+            <span class="cx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4.2-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4.2 1.6V18a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg></span>
+            <div class="cx-row__body">
+              <span class="cx-label">Телефон</span>
+              <a class="cx-val cx-val--link" href="tel:+74951475702">+7&nbsp;(495)&nbsp;147-57-02</a>
+              <button type="button" class="cx-pill cx-pill--btn" data-copy="+7 (495) 147-57-02">Скопировать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg></button>
+            </div>
+          </div>
+          <div class="cx-row">
+            <span class="cx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <div class="cx-row__body">
+              <span class="cx-label">E-mail</span>
+              <a class="cx-val cx-val--link" href="mailto:info@medbiopack.ru">info@medbiopack.ru</a>
+              <button type="button" class="cx-pill cx-pill--btn" data-copy="info@medbiopack.ru">Скопировать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pd-card cx-req">
+          <div class="cx-req__head"><span class="cx-label cx-label--dark">Реквизиты</span>
+            <button type="button" class="cx-pill cx-pill--btn cx-pill--light" data-copy="ООО «ФармаПак»&#10;ИНН 7701408739&#10;КПП 770101001&#10;ОГРН 5147746159260&#10;129085, Москва, проспект Мира, д. 95, офис 51">Копировать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg></button></div>
+          <p class="cx-req__name">ООО&nbsp;«ФармаПак»</p>
+          <dl class="cx-req__list">
+            <div><dt>ИНН</dt><dd>7701408739</dd></div>
+            <div><dt>КПП</dt><dd>770101001</dd></div>
+            <div><dt>ОГРН</dt><dd>5147746159260</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="pd-card cx-formcard" id="cx-form-card">
+        <h2 id="ct-form-t">Напишите нам</h2>
+        <p class="cx-formcard__lead">Расскажите, что вас интересует, — мы ответим на указанную почту.</p>
+
+        <form class="cx-form" id="ctForm" novalidate>
+          <fieldset class="cx-topics">
+            <legend>О чём вопрос</legend>
+            <div class="cx-chips">
+              <label class="cx-chip"><input type="radio" name="topic" value="Капсулы" checked><span>Капсулы</span></label>
+              <label class="cx-chip"><input type="radio" name="topic" value="Оборудование"><span>Оборудование</span></label>
+              <label class="cx-chip"><input type="radio" name="topic" value="Упаковочные материалы"><span>Упаковочные материалы</span></label>
+              <label class="cx-chip"><input type="radio" name="topic" value="Активные ингредиенты"><span>Активные ингредиенты</span></label>
+              <label class="cx-chip"><input type="radio" name="topic" value="Другое"><span>Другое</span></label>
+            </div>
+          </fieldset>
+
+          <div class="cx-fields">
+            <div class="cx-field"><label for="ct-name">Имя <i>*</i></label><input id="ct-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="err-name"><span class="cx-err" id="err-name" aria-live="polite"></span></div>
+            <div class="cx-field"><label for="ct-email">E-mail <i>*</i></label><input id="ct-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="err-email"><span class="cx-err" id="err-email" aria-live="polite"></span></div>
+            <div class="cx-field cx-field--full"><label for="ct-phone">Телефон <span class="cx-opt">по желанию</span></label><input id="ct-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="err-phone"><span class="cx-err" id="err-phone" aria-live="polite"></span></div>
+            <div class="cx-field cx-field--full"><label for="ct-msg">Сообщение <i>*</i></label><textarea id="ct-msg" name="message" maxlength="3000" required aria-describedby="err-message"></textarea><span class="cx-err" id="err-message" aria-live="polite"></span></div>
+          </div>
+
+          <div class="cx-hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="cx-consent">
+            <label class="cx-check"><input type="checkbox" id="ct-consent" name="consent" required aria-describedby="err-consent"><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> <i>*</i></span></label>
+            <span class="cx-err" id="err-consent" aria-live="polite"></span>
+          </div>
+
+          <div class="cx-actions">
+            <button class="cx-submit" type="submit"><span class="cx-submit__txt">Отправить</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-9.5 18-2.2-7.8L3 11z"/><path d="m21 3-11.7 10.2"/></svg></button>
+            <p class="cx-note" id="ctNote" role="status" aria-live="polite"></p>
+            <p class="cx-policy">Как мы обрабатываем данные — в <a href="privacy.html" target="_blank" rel="noopener">Политике конфиденциальности</a>.</p>
           </div>
         </form>
+
+        <div class="cx-state cx-state--ok" id="cxOk" hidden tabindex="-1">
+          <span class="cx-state__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <h3>Сообщение отправлено</h3>
+          <p>Спасибо! Мы ответим на указанную почту в ближайшее время.</p>
+          <button type="button" class="cx-pill cx-pill--btn cx-pill--light" id="cxAgain">Написать ещё</button>
+        </div>
+
+        <div class="cx-state cx-state--mail" id="cxMail" hidden tabindex="-1">
+          <span class="cx-state__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+          <h3 id="cxMailTitle">Остался один шаг — отправьте письмо</h3>
+          <p id="cxMailText">Мы подготовили письмо с вашим сообщением. Если почтовая программа не открылась, скопируйте текст и отправьте его на <a href="mailto:info@medbiopack.ru">info@medbiopack.ru</a>.</p>
+          <div class="cx-state__btns">
+            <a class="cx-submit cx-submit--sm" id="cxMailLink" href="mailto:info@medbiopack.ru">Открыть письмо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-9.5 18-2.2-7.8L3 11z"/><path d="m21 3-11.7 10.2"/></svg></a>
+            <button type="button" class="cx-pill cx-pill--btn cx-pill--light" id="cxCopyText">Скопировать текст письма <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg></button>
+          </div>
+          <button type="button" class="cx-back" id="cxBack">← Вернуться к форме</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-block" aria-labelledby="cx-map-t">
+      <div class="pd-card cx-mapcard">
+        <div class="cx-mapcard__head">
+          <div><h2 id="cx-map-t">Как нас найти</h2><p>Москва, проспект Мира, д.&nbsp;95, офис&nbsp;51</p></div>
+          <a class="cx-pill cx-pill--light" href="https://yandex.ru/maps/?rtext=~55.807444%2C37.635278&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M9 4h11v11"/></svg></a>
+        </div>
+        <div class="cx-map"><iframe src="https://yandex.ru/map-widget/v1/?ll=37.635278%2C55.807444&amp;z=16&amp;pt=37.635278%2C55.807444%2Cpm2rdm" title="Карта: Москва, проспект Мира, д. 95" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       </div>
     </section>
 
   </div>
+<div class="legal-line" id="legal-line"><span>© 2026 МЕДБИОПАК</span><a href="../contacts/privacy.html">Политика конфиденциальности</a><a href="../contacts/consent.html">Согласие на обработку персональных данных</a></div>
 </main>
+<div class="cx-toast" id="cxToast" role="status" aria-live="polite"></div>
 <script>
 (function () {
+  /* Адрес обработчика формы на сервере в России (см. ИНСТРУКЦИЯ_форма.txt).
+     Пока пусто — форма работает через почтовую программу посетителя. */
+  var ENDPOINT = '';
+  var TO = 'info@medbiopack.ru';
+  var CONSENT_VER = '22.11.2026';
+
   var form = document.getElementById('ctForm');
   if (!form) return;
-  var note = document.getElementById('ctNote');
+  var f = form.elements, note = document.getElementById('ctNote');
+  var okBox = document.getElementById('cxOk'), mailBox = document.getElementById('cxMail');
+  var btn = form.querySelector('.cx-submit'), btnTxt = btn.querySelector('.cx-submit__txt');
+  var toast = document.getElementById('cxToast'), tmr;
+  var lastText = '';
+
+  function say(msg) { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(tmr); tmr = setTimeout(function () { toast.classList.remove('is-on'); }, 2000); }
+  function copy(text, msg) {
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+      say(ok ? msg : 'Не удалось скопировать — выделите текст вручную');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { say(msg); }, fallback); else fallback();
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { copy(b.getAttribute('data-copy'), 'Скопировано'); });
+  });
+
+  var fields = ['name', 'email', 'phone', 'message', 'consent'];
+  function setErr(n, msg) {
+    var el = document.getElementById('err-' + n), inp = f[n];
+    if (el) el.textContent = msg || '';
+    if (inp) inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+  function validate() {
+    var bad = [], v = {
+      name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), message: f.message.value.trim()
+    };
+    var m = {};
+    if (v.name.length < 2) m.name = 'Укажите, пожалуйста, ваше имя';
+    if (!v.email) m.email = 'Укажите e-mail, чтобы мы могли ответить';
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.email)) m.email = 'Проверьте адрес: он должен выглядеть как name@company.ru';
+    if (v.phone) { var d = v.phone.replace(/\D/g, ''); if (!/^[0-9+()\-\s.]+$/.test(v.phone) || d.length < 10 || d.length > 15) m.phone = 'Проверьте номер телефона или оставьте поле пустым'; }
+    if (v.message.length < 10) m.message = 'Опишите вопрос чуть подробнее (не короче 10 символов)';
+    if (!f.consent.checked) m.consent = 'Без согласия на обработку данных отправить форму нельзя';
+    fields.forEach(function (n) { setErr(n, m[n]); if (m[n]) bad.push(n); });
+    return bad;
+  }
+  fields.forEach(function (n) {
+    var el = f[n]; if (!el) return;
+    el.addEventListener(n === 'consent' ? 'change' : 'input', function () { if (el.getAttribute('aria-invalid') === 'true') setErr(n, ''); });
+  });
+
+  function buildText() {
+    var d = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; };
+    var stamp = p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    return ['Тема: ' + f.topic.value, 'Имя: ' + f.name.value.trim(), 'E-mail: ' + f.email.value.trim(),
+            'Телефон: ' + (f.phone.value.trim() || 'не указан'), '', f.message.value.trim(), '',
+            '— — —', 'Согласие на обработку персональных данных получено через форму на medbiopack.ru: ' + stamp + ' (редакция согласия от ' + CONSENT_VER + ')'].join('\n');
+  }
+  function mailtoHref(text) {
+    return 'mailto:' + TO + '?subject=' + encodeURIComponent('Запрос с сайта: ' + f.topic.value) + '&body=' + encodeURIComponent(text);
+  }
+  function show(box) {
+    form.hidden = true; okBox.hidden = true; mailBox.hidden = true;
+    if (box) { box.hidden = false; box.focus({ preventScroll: true }); document.getElementById('cx-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else { form.hidden = false; }
+  }
+  function showMail(failed) {
+    lastText = buildText();
+    var href = mailtoHref(lastText), long = href.length > 1900;
+    document.getElementById('cxMailLink').href = long ? 'mailto:' + TO : href;
+    document.getElementById('cxMailTitle').textContent = failed ? 'Не удалось отправить напрямую' : 'Остался один шаг — отправьте письмо';
+    document.getElementById('cxMailText').innerHTML = (failed ? 'Что-то помешало отправить форму с сайта. ' : '') +
+      (long ? 'Сообщение длинное, поэтому скопируйте текст и вставьте его в письмо на ' : 'Мы подготовили письмо с вашим сообщением. Если почтовая программа не открылась, скопируйте текст и отправьте его на ') +
+      '<a href="mailto:' + TO + '">' + TO + '</a>.';
+    show(mailBox);
+    if (!long) { setTimeout(function () { location.href = href; }, 250); }
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = form.elements;
-    var bad = ['name', 'email', 'message'].filter(function (n) { return !f[n].value.trim(); });
-    var badMail = !bad.length && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim());
-    if (badMail) bad = ['email'];
-    ['name', 'email', 'message'].forEach(function (n) { f[n].setAttribute('aria-invalid', bad.indexOf(n) >= 0 ? 'true' : 'false'); });
-    if (bad.length) {
-      f[bad[0]].focus();
-      note.textContent = badMail ? 'Проверьте, пожалуйста, адрес e-mail.' : 'Заполните, пожалуйста, обязательные поля: имя, e-mail и сообщение.';
-      return;
-    }
-    if (!f.consent.checked) {
-      f.consent.setAttribute('aria-invalid', 'true'); f.consent.focus();
-      note.textContent = 'Подтвердите, пожалуйста, согласие на обработку персональных данных.';
-      return;
-    }
-    f.consent.setAttribute('aria-invalid', 'false');
-    var body = ['Имя: ' + f.name.value.trim(), 'E-mail: ' + f.email.value.trim(), 'Телефон: ' + f.phone.value.trim(),
-                'Тема: ' + f.topic.value, '', f.message.value.trim()].join('\n');
-    note.textContent = 'Откроется ваша почтовая программа с готовым письмом — проверьте и отправьте его.';
-    location.href = 'mailto:info@medbiopack.ru?subject=' + encodeURIComponent('Запрос с сайта: ' + f.topic.value) +
-                    '&body=' + encodeURIComponent(body);
+    if (btn.disabled) return;
+    note.textContent = ''; note.classList.remove('is-err');
+    var bad = validate();
+    if (bad.length) { f[bad[0]].focus(); note.textContent = 'Проверьте выделенные поля.'; note.classList.add('is-err'); return; }
+    if (f.website.value) { show(okBox); return; }   // «ловушка» для роботов: людям поле не видно
+    if (!ENDPOINT) { showMail(false); return; }
+
+    btn.disabled = true; btnTxt.textContent = 'Отправляем…';
+    var fd = new FormData(form); fd.append('page', location.href); fd.append('consent_version', CONSENT_VER);
+    var ctl = ('AbortController' in window) ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(ENDPOINT, { method: 'POST', body: fd, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || r.status); }); })
+      .then(function () { form.reset(); show(okBox); })
+      .catch(function () { showMail(true); })
+      .then(function () { clearTimeout(t); btn.disabled = false; btnTxt.textContent = 'Отправить'; });
   });
+
+  document.getElementById('cxAgain').addEventListener('click', function () { show(null); f.name.focus(); });
+  document.getElementById('cxBack').addEventListener('click', function () { show(null); });
+  document.getElementById('cxCopyText').addEventListener('click', function () { copy('Кому: ' + TO + '\nТема: Запрос с сайта: ' + f.topic.value + '\n\n' + lastText, 'Текст письма скопирован'); });
 })();
 </script>
 
@@ -1682,6 +1936,26 @@ document.querySelectorAll('[data-pk-pick]').forEach(function (root) {
     .main h1, .main h2, .main h3 { overflow-wrap: break-word; hyphens: manual; }
     .main h1 { font-size: clamp(24px, 7.4vw, 32px) !important; }
   }
+</style>
+<style id="rsp-320">
+@media (max-width: 380px) {
+  .topbar { left: 88px !important; padding: 0 4px 0 8px !important; gap: 2px !important; }
+  .topbar__cta { padding: 0 9px !important; font-size: 11.5px !important; }
+  .topbar__search, .topbar__burger { width: 34px !important; height: 34px !important; }
+  .main, .main > * { min-width: 0; }
+  .eq-info__item, .lp-step, .lp-next { max-width: 100%; min-width: 0; }
+  .eq-info__text { overflow-wrap: anywhere; }
+}
+.type-card__badge { font-size: 10.5px; }
+.pd-cta a { max-width: 100%; }
+@media (max-width: 1100px) { .pd-cta a { white-space: normal; } .pd-cta--glass p { min-width: 0; } .pd-cta--glass a { flex: 0 1 auto; padding: 14px 22px; } }
+</style>
+<style id="mob-logo">
+@media (max-width: 860px) {
+  .brand-fixed, .brand { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 4px 14px rgba(20,22,28,.10); padding: 4px 4px 2px; box-sizing: content-box; }
+  .brand-fixed img, .brand img { filter: none !important; }
+  .brand-fixed { left: 12px !important; top: 10px !important; }
+}
 </style>
 <script id="rsp-js">
 (function () {

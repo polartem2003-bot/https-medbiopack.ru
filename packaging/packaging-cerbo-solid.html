@@ -1356,6 +1356,11 @@ html { scrollbar-gutter: stable; }
   .lab-back:hover { background: var(--red); border-color: var(--red); color: #fff; }
   .lab-back:hover svg { color: #fff; }
 </style>
+<style id="legal-line-css">
+  .legal-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 44px auto 6px; padding: 18px 12px 0; max-width: 1120px; border-top: 1px solid rgba(20,22,28,.10); font-size: 13px; line-height: 1.5; font-weight: 500; color: #6b7280; }
+  .legal-line a { color: #4b5260; text-decoration: none; border-bottom: 1px solid rgba(20,22,28,.18); }
+  .legal-line a:hover { color: #E11D2A; border-bottom-color: #E11D2A; }
+</style>
 </head>
 <body>
 
@@ -1493,6 +1498,7 @@ html { scrollbar-gutter: stable; }
       </a>
       <ul class="side-item__sublist">
         <li><a href="../ingredients/ingredients-chelate.html">Хелатные минеральные комплексы</a></li>
+        <li><a href="../ingredients/ingredients-liposomal.html">Липосомальные продукты</a></li>
         <li><a href="../ingredients/ingredients-minerals.html">Роль минералов в жизнедеятельности организма</a></li>
       </ul>
     </div>
@@ -1583,6 +1589,11 @@ html { scrollbar-gutter: stable; }
     </section>
 
   </div>
+
+
+
+
+<div class="legal-line" id="legal-line"><span>© 2026 МЕДБИОПАК</span><a href="../contacts/privacy.html">Политика конфиденциальности</a><a href="../contacts/consent.html">Согласие на обработку персональных данных</a></div>
 </main>
 
 <script>
@@ -1717,6 +1728,26 @@ document.querySelectorAll('[data-pk-pick]').forEach(function (root) {
     .main h1, .main h2, .main h3 { overflow-wrap: break-word; hyphens: manual; }
     .main h1 { font-size: clamp(24px, 7.4vw, 32px) !important; }
   }
+</style>
+<style id="rsp-320">
+@media (max-width: 380px) {
+  .topbar { left: 88px !important; padding: 0 4px 0 8px !important; gap: 2px !important; }
+  .topbar__cta { padding: 0 9px !important; font-size: 11.5px !important; }
+  .topbar__search, .topbar__burger { width: 34px !important; height: 34px !important; }
+  .main, .main > * { min-width: 0; }
+  .eq-info__item, .lp-step, .lp-next { max-width: 100%; min-width: 0; }
+  .eq-info__text { overflow-wrap: anywhere; }
+}
+.type-card__badge { font-size: 10.5px; }
+.pd-cta a { max-width: 100%; }
+@media (max-width: 1100px) { .pd-cta a { white-space: normal; } .pd-cta--glass p { min-width: 0; } .pd-cta--glass a { flex: 0 1 auto; padding: 14px 22px; } }
+</style>
+<style id="mob-logo">
+@media (max-width: 860px) {
+  .brand-fixed, .brand { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 4px 14px rgba(20,22,28,.10); padding: 4px 4px 2px; box-sizing: content-box; }
+  .brand-fixed img, .brand img { filter: none !important; }
+  .brand-fixed { left: 12px !important; top: 10px !important; }
+}
 </style>
 <script id="rsp-js">
 (function () {

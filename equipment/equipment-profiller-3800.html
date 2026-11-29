@@ -1061,6 +1061,17 @@ html { scrollbar-gutter: stable; }
 }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 </style>
+<style id="legal-line-css">
+  .legal-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 44px auto 6px; padding: 18px 12px 0; max-width: 1120px; border-top: 1px solid rgba(20,22,28,.10); font-size: 13px; line-height: 1.5; font-weight: 500; color: #6b7280; }
+  .legal-line a { color: #4b5260; text-decoration: none; border-bottom: 1px solid rgba(20,22,28,.18); }
+  .legal-line a:hover { color: #E11D2A; border-bottom-color: #E11D2A; }
+</style>
+<style id="pd-soon-css">
+  .pd-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(160deg, #1b2740 0%, #0e1116 100%); color: #fff; text-align: center; }
+  .pd-soon__ico { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
+  .pd-soon__ico svg { width: 30px; height: 30px; margin-left: 3px; opacity: .9; }
+  .pd-soon b { font-size: 16px; font-weight: 700; letter-spacing: .01em; opacity: .92; }
+</style>
 </head>
 <body>
 
@@ -1198,6 +1209,7 @@ html { scrollbar-gutter: stable; }
       </a>
       <ul class="side-item__sublist">
         <li><a href="../ingredients/ingredients-chelate.html">Хелатные минеральные комплексы</a></li>
+        <li><a href="../ingredients/ingredients-liposomal.html">Липосомальные продукты</a></li>
         <li><a href="../ingredients/ingredients-minerals.html">Роль минералов в жизнедеятельности организма</a></li>
       </ul>
     </div>
@@ -1258,27 +1270,18 @@ html { scrollbar-gutter: stable; }
     </section>
 
     <section class="pd-block" aria-label="Ключевые показатели">
-      <ul class="pd-facts"><li class="pd-fact pd-card"><i class="pd-fact__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 7.8l7 8.4"/></svg></i><b>300<small>капсул</small></b><span>наполняет за один цикл</span></li><li class="pd-fact pd-card pd-fact--wide"><i class="pd-fact__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><b>6 000 – 9 000<small>капс./час</small></b><span>при должной сноровке оператора</span></li><li class="pd-fact pd-card pd-fact--wide pd-fact--text"><i class="pd-fact__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><b>Полуавтоматический блок ориентирования</b><span>отличие от модели 3700</span></li></ul>
+      <ul class="pd-facts"><li class="pd-fact pd-card"><i class="pd-fact__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 7.8l7 8.4"/></svg></i><b>300<small>капсул</small></b><span>наполняет за один цикл</span></li><li class="pd-fact pd-card pd-fact--wide"><i class="pd-fact__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><b>6 000 – 9 000<small>капс./час</small></b><span>при должной сноровке оператора</span></li><li class="pd-fact pd-card pd-fact--wide pd-fact--text"><i class="pd-fact__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><b>Полуавтоматический блок ориентирования капсул</b><span>отличие от модели 3700</span></li></ul>
     </section>
 
-    <section class="pd-block pd-main" aria-label="Описание, комплектация и видео">
-      <div class="pd-main__left">
-      <div class="pd-text pd-card">
-        <h2>Описание</h2>
-        <p>За один цикл машина наполняет 300 капсул и при должной сноровке оператора способна наполнять до 6 000 – 9 000 капсул/час. Система очень проста в использовании, подготовка машины к работе занимает менее часа.</p><p>ProFiller 3800 отличается от модели 3700 наличием полуавтоматического блока ориентирования капсул.</p><p>Для облегчения общей массы системы корпус блока наполнения капсул выполнен из коррозионно-устойчивого анодированного алюминия (по требованию заказчика может быть также выполнен из нержавеющей стали 316).</p>
-      </div>
-        <div class="pd-title" id="pd-video-title">Видео</div>
-      <div class="pd-video pd-card">
-        <div class="pd-video__frame"><iframe src="https://www.youtube-nocookie.com/embed/grH4LYQJqyo" title="ProFiller 3800 в работе" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <section class="pd-block pk-tabs pf-tabs" data-pk-tabs aria-label="Описание, отгрузка, комплектация, видео">
+      <div class="pk-tabs__bar" role="tablist"><button type="button" role="tab" aria-selected="true" class="is-active" data-pane="pf1">Описание</button><button type="button" role="tab" aria-selected="false" data-pane="pf2">Отгрузочная информация</button><button type="button" role="tab" aria-selected="false" data-pane="pf3">Комплект поставки</button><button type="button" role="tab" aria-selected="false" data-pane="pf4">Видео</button></div>
+      <div class="pk-pane is-active" id="pf1" role="tabpanel"><div class="pd-text pd-card"><h2>Описание</h2><div class="pf-desc"><p>Устройство представляет собой развитие модели 3700 с компоновкой блоков подпрессовки и закрывания капсул на корпусе основной системы.</p><p>Блок ориентирования капсул выполнен в виде отдельного полуавтоматического устройства.</p><p>За один цикл устройство наполняет 300 капсул размеров 00 – 4 (180 капсул размера 000) и при должной сноровке оператора способно наполнять до 6 000 – 9 000 капсул/час (данные производителя). Система очень проста в использовании, подготовка устройства к работе занимает менее часа.</p><p>Для облегчения общей массы системы корпус блока наполнения капсул выполнен из коррозионно-устойчивого анодированного алюминия (по требованию заказчика может быть также выполнен из нержавеющей стали 316). Все части, контактирующие с порошком, выполнены из нержавеющей стали 316.</p><p>Допустимая величина отклонения веса наполняемого вещества — 1–3% в среднем (методика USP/EP).</p><p>Устройство ProFiller 3800 доступно только под заказ.</p></div></div></div>
+      <div class="pk-pane" id="pf2" role="tabpanel"><div class="pf-ship pd-card"><h2>Отгрузочная информация</h2><table class="pf-table"><thead><tr><th>Позиция</th><th>Кол-во мест</th><th>Вес брутто</th></tr></thead><tbody><tr><td>Полная система на один размер капсул, включая полуавтоматический ориентатор</td><td><b>3</b></td><td><b>13,0 + 47,0 + 52,5 кг</b></td></tr><tr><td>Комплект форматных частей на дополнительный размер капсул</td><td><b>1</b></td><td><b>11,5 кг</b></td></tr><tr><td>Вибростол (опционально)</td><td><b>1</b></td><td><b>14,5 кг</b></td></tr></tbody></table></div></div>
+      <div class="pk-pane" id="pf3" role="tabpanel"><div class="pf-two"><div class="pd-list pd-card"><h2>Стандартный комплект поставки</h2><p class="pd-kit__lead">Комплект поставки под один размер капсул содержит все необходимое для:</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ориентирования капсул</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>открывания капсул</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>наполнения капсул активным веществом</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>уплотнения наполненного вещества ручным откидным подпрессовщиком</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>закрывания капсул</span></li></ul><p class="pd-kit__note">Опционально доступны комплекты дополнительных форматных частей для других размеров капсул, устанавливаемых на ту же базовую систему при смене продукта.</p></div><div class="pf-opt pd-card"><span class="pf-opt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6"/><rect x="9" y="6" width="6" height="12" rx="2"/></svg></span><h2>Опционально</h2><p>Для работы со сложно наполняемыми субстанциями для модели предусмотрен вибростол, облегчающий и ускоряющий работу оператора.</p></div></div></div>
+      <div class="pk-pane" id="pf4" role="tabpanel"><div class="pd-video pf-video pd-card">
+        <div class="pd-video__frame"><div class="pd-soon"><span class="pd-soon__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><b>Видео скоро появится</b></div></div>
         <p class="pd-video__cap">ProFiller 3800 в работе</p>
-      </div>
-      </div>
-      <div class="pd-main__right">
-      <div class="pd-list pd-card">
-        <h2>Стандартный комплект поставки</h2>
-        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Блок ориентирования капсул (полуавтоматический)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Блок наполнения капсул</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Форматная часть для выбранного размера капсул</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Лопатка для разравнивания порошка</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Рамка для наполнения</span></li></ul>
-      </div>
-      </div>
+      </div></div>
     </section>
 
     <section class="pd-block pd-cta pd-card" aria-label="Консультация">
@@ -1287,6 +1290,11 @@ html { scrollbar-gutter: stable; }
     </section>
 
   </div>
+
+
+
+
+<div class="legal-line" id="legal-line"><span>© 2026 МЕДБИОПАК</span><a href="../contacts/privacy.html">Политика конфиденциальности</a><a href="../contacts/consent.html">Согласие на обработку персональных данных</a></div>
 </main>
 
 <script>
@@ -1400,6 +1408,26 @@ document.querySelectorAll('.subtoggle').forEach(function (b) {
     .main h1, .main h2, .main h3 { overflow-wrap: break-word; hyphens: manual; }
     .main h1 { font-size: clamp(24px, 7.4vw, 32px) !important; }
   }
+</style>
+<style id="rsp-320">
+@media (max-width: 380px) {
+  .topbar { left: 88px !important; padding: 0 4px 0 8px !important; gap: 2px !important; }
+  .topbar__cta { padding: 0 9px !important; font-size: 11.5px !important; }
+  .topbar__search, .topbar__burger { width: 34px !important; height: 34px !important; }
+  .main, .main > * { min-width: 0; }
+  .eq-info__item, .lp-step, .lp-next { max-width: 100%; min-width: 0; }
+  .eq-info__text { overflow-wrap: anywhere; }
+}
+.type-card__badge { font-size: 10.5px; }
+.pd-cta a { max-width: 100%; }
+@media (max-width: 1100px) { .pd-cta a { white-space: normal; } .pd-cta--glass p { min-width: 0; } .pd-cta--glass a { flex: 0 1 auto; padding: 14px 22px; } }
+</style>
+<style id="mob-logo">
+@media (max-width: 860px) {
+  .brand-fixed, .brand { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 4px 14px rgba(20,22,28,.10); padding: 4px 4px 2px; box-sizing: content-box; }
+  .brand-fixed img, .brand img { filter: none !important; }
+  .brand-fixed { left: 12px !important; top: 10px !important; }
+}
 </style>
 <script id="rsp-js">
 (function () {
@@ -1517,5 +1545,53 @@ document.querySelectorAll('.subtoggle').forEach(function (b) {
   .brand-fixed { left: calc(163px * var(--s) - var(--brand-w) / 2); }
 }
 </style>
+<style id="pd-v2">
+  /* ProFiller: вкладки как на странице однослойных плёнок */
+  .pf-tabs .pk-tabs__bar { display: flex; flex-wrap: wrap; gap: 30px; margin-bottom: 22px; padding: 0 4px; border-bottom: 2px solid rgba(20, 22, 28, .12); }
+  .pf-tabs .pk-tabs__bar button { font: inherit; cursor: pointer; padding: 12px 2px 14px; margin-bottom: -2px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; font-size: 15.5px; font-weight: 700; color: var(--muted); transition: color .2s, border-color .2s; }
+  .pf-tabs .pk-tabs__bar button:hover { color: var(--ink); border-bottom-color: rgba(20, 22, 28, .22); }
+  .pf-tabs .pk-tabs__bar button.is-active { color: var(--ink); border-bottom-color: var(--red); }
+  @media (max-width: 720px) { .pf-tabs .pk-tabs__bar { gap: 18px; overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; } }
+  .pf-tabs .pk-pane { display: none; }
+  .pf-tabs .pk-pane.is-active { display: block; }
+  .pf-tabs .pd-text, .pf-tabs .pd-list, .pf-ship, .pf-opt { padding: 28px 30px; }
+  .pf-tabs h2 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); margin-bottom: 14px; }
+  /* описание: полная ширина, текст в две колонки */
+  .pf-desc { column-count: 2; column-gap: 44px; }
+  .pf-desc p { break-inside: avoid; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); font-weight: 500; margin: 0 0 14px; }
+  .pf-desc p:last-child { margin-bottom: 0; }
+  @media (max-width: 900px) { .pf-desc { column-count: 1; } }
+  /* отгрузочная информация: таблица */
+  .pf-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .pf-table th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 16px 12px; border-bottom: 2px solid rgba(20, 22, 28, .1); }
+  .pf-table td { padding: 15px 16px; border-bottom: 1px solid rgba(20, 22, 28, .07); color: var(--ink); font-weight: 500; line-height: 1.45; vertical-align: top; }
+  .pf-table tr:last-child td { border-bottom: 0; }
+  .pf-table td:first-child { font-weight: 700; width: 56%; }
+  .pf-table td b { font-weight: 700; }
+  .pf-table th:not(:first-child), .pf-table td:not(:first-child) { white-space: nowrap; }
+  @media (max-width: 720px) { .pf-ship { overflow-x: auto; } .pf-table td:first-child { width: auto; min-width: 200px; white-space: normal; } }
+  /* комплект и «Опционально» рядом */
+  .pf-two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .pf-two > * { min-width: 0; }
+  @media (max-width: 1080px) { .pf-two { grid-template-columns: 1fr; } }
+  .pf-tabs .pd-list .pd-kit__lead, .pf-tabs .pd-list .pd-kit__note { font-size: 15px; line-height: 1.6; color: var(--ink-soft); font-weight: 500; }
+  .pf-tabs .pd-list .pd-kit__lead { margin-bottom: 14px; }
+  .pf-tabs .pd-list .pd-kit__note { margin-top: 16px; }
+  .pf-opt__ico { width: 46px; height: 46px; border-radius: 14px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; margin-bottom: 16px; }
+  .pf-opt__ico svg { width: 24px; height: 24px; }
+  .pf-opt p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); font-weight: 500; }
+  .pf-video { max-width: 1000px; }
+</style>
+<script>
+document.querySelectorAll('[data-pk-tabs]').forEach(function (root) {
+  var btns = root.querySelectorAll('.pk-tabs__bar button'), panes = root.querySelectorAll('.pk-pane');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.toggle('is-active', x === b); x.setAttribute('aria-selected', x === b); });
+      panes.forEach(function (p) { p.classList.toggle('is-active', p.id === b.getAttribute('data-pane')); });
+    });
+  });
+});
+</script>
 </body>
 </html>

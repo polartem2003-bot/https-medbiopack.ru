@@ -1039,6 +1039,11 @@ html { scrollbar-gutter: stable; }
 }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 </style>
+<style id="legal-line-css">
+  .legal-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 44px auto 6px; padding: 18px 12px 0; max-width: 1120px; border-top: 1px solid rgba(20,22,28,.10); font-size: 13px; line-height: 1.5; font-weight: 500; color: #6b7280; }
+  .legal-line a { color: #4b5260; text-decoration: none; border-bottom: 1px solid rgba(20,22,28,.18); }
+  .legal-line a:hover { color: #E11D2A; border-bottom-color: #E11D2A; }
+</style>
 </head>
 <body>
 
@@ -1176,6 +1181,7 @@ html { scrollbar-gutter: stable; }
       </a>
       <ul class="side-item__sublist">
         <li><a href="../ingredients/ingredients-chelate.html">Хелатные минеральные комплексы</a></li>
+        <li><a href="../ingredients/ingredients-liposomal.html">Липосомальные продукты</a></li>
         <li><a href="../ingredients/ingredients-minerals.html">Роль минералов в жизнедеятельности организма</a></li>
       </ul>
     </div>
@@ -1230,7 +1236,7 @@ html { scrollbar-gutter: stable; }
       <div class="pd-intro__label"><a href="equipment.html">Технологическое оборудование</a></div>
       <div class="pd-intro__row">
         <h1 id="eq-title">Ручное <em>капсулонаполняющее</em> оборудование</h1>
-        <p class="pd-intro__text">Ручное оборудование для наполнения твёрдых капсул серии ProFiller (США) для лабораторий и малых производств. Высокое качество исполнения и отличная репутация на российском рынке.</p>
+        <p class="pd-intro__text">Ручное настольное оборудование для наполнения твёрдых капсул серии ProFiller (США) для лабораторий и малых производств. Высокое качество исполнения, соответствие требованиям GMP.</p>
       </div>
     </section>
 
@@ -1240,7 +1246,7 @@ html { scrollbar-gutter: stable; }
       <li><a class="pd-model pd-card" href="equipment-profiller-1100.html">
         <span class="pd-model__photo"><img src="images/manual-profiller-1100.jpg" alt="ProFiller 1100" loading="lazy"></span>
         <h3>ProFiller 1100</h3>
-        <span class="pd-model__spec"><span><b>100</b> капсул за цикл</span><span><b>2 000 – 3 200</b> капс./час</span></span>
+        <span class="pd-model__spec"><span><b>100</b> капсул за цикл</span><span><b>2 000 – 3 000</b> капс./час</span></span>
         <span class="eq-card__more">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a></li>
       <li><a class="pd-model pd-card" href="equipment-profiller-3600.html">
@@ -1267,34 +1273,37 @@ html { scrollbar-gutter: stable; }
     <section class="pd-block" aria-label="Особенности серии">
       <div class="pd-title">Серия ProFiller</div>
       <ul class="pd-facts">
-        <li class="pd-fact pd-card"><b>Сталь 316</b><span>Все детали, контактирующие с продуктом, выполнены из нержавеющей стали 316 и очень просты в очистке (можно мыть в посудомоечной машине).</span></li>
-        <li class="pd-fact pd-card"><b>Любые капсулы</b><span>Форматные части под стандартные размеры от 00 до 4 и нестандартные: 000, 5, удлинённые капсулы.</span></li>
-        <li class="pd-fact pd-card"><b>Быстрая сборка</b><span>Конструкция обеспечивает быструю сборку и разборку, а также визуальный контроль чистоты.</span></li>
+        <li class="pd-fact pd-card"><b>Соответствие GMP</b><span>Все детали, контактирующие с продуктом, выполнены из нержавеющей стали 316 и очень просты в очистке.</span></li>
+        <li class="pd-fact pd-card"><b>Для капсул всех размеров</b><span>Сменные форматные части под все размеры от 000 до 5.</span></li>
+        <li class="pd-fact pd-card"><b>Быстрая замена форматов</b><span>Конструкция оборудования обеспечивает быструю смену форматных частей.</span></li>
       </ul>
     </section>
 
-    <section class="pd-block pd-two" aria-label="Описание">
-      <div class="pd-text pd-card">
-        <h2>О серии</h2>
-        <p>Ручное оборудование для наполнения твёрдых капсул серии ProFiller (США), предназначенное для использования в лабораториях или на малых производствах, отличается высоким качеством исполнения среди устройств подобного класса и уже успело отлично себя зарекомендовать на российском рынке.</p>
-        <p>Оборудование серии ProFiller подтвердило свою способность работать с любыми типами твёрдых капсул.</p>
-      </div>
+    <section class="pd-block pd-know" aria-label="Важно знать">
       <div class="pd-list pd-card">
         <h2>Важно знать</h2>
+        <p class="pd-know__lead">Устройства ProFiller являются наиболее популярными для использования в лабораториях фармкомпаний и небольших производствах БАД во всём мире.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Машины оснащаются форматными частями под капсулы от 00 до 4, а также под нестандартные размеры (000, 5, удлинённые).</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Аппаратного дозирования нет: капсулы заполняются вручную из предварительно подготовленной навески «под обрез».</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Любую модель можно дополнительно укомплектовать вибратором для работы с пылящими, мелкими, липучими порошками и гранулами.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Устройства ProFiller производятся для капсул всех размеров, в том числе и удлинённых версий.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Дозирования вещества при наполнении капсул не предусмотрено — капсулы заполняются веществом под обрез тела из предварительно подготовленной навески на заполнение 100 или 300 капсул в зависимости от модели.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Для облегчения наполнения «сложных» субстанций в капсулы можно использовать вибростол (опция).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>С устройством поставляется хорошо иллюстрированное руководство пользователя на русском языке.</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="pd-block pd-cta pd-card" aria-label="Консультация">
-      <p>Подберём модель и форматные части под ваши капсулы и объёмы производства.</p>
-      <a href="../contacts/contacts.html#ct-form-t" target="_blank" rel="noopener">Получить консультацию <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <section class="pd-block pd-cta-only" aria-label="Консультация">
+      <a href="../contacts/contacts.html#ct-form-t" target="_blank" rel="noopener">Получить консультацию <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg></a>
     </section>
 
   </div>
+
+
+
+
+<div class="legal-line" id="legal-line"><span>© 2026 МЕДБИОПАК</span><a href="../contacts/privacy.html">Политика конфиденциальности</a><a href="../contacts/consent.html">Согласие на обработку персональных данных</a></div>
 </main>
 
 <script>
@@ -1408,6 +1417,26 @@ document.querySelectorAll('.subtoggle').forEach(function (b) {
     .main h1, .main h2, .main h3 { overflow-wrap: break-word; hyphens: manual; }
     .main h1 { font-size: clamp(24px, 7.4vw, 32px) !important; }
   }
+</style>
+<style id="rsp-320">
+@media (max-width: 380px) {
+  .topbar { left: 88px !important; padding: 0 4px 0 8px !important; gap: 2px !important; }
+  .topbar__cta { padding: 0 9px !important; font-size: 11.5px !important; }
+  .topbar__search, .topbar__burger { width: 34px !important; height: 34px !important; }
+  .main, .main > * { min-width: 0; }
+  .eq-info__item, .lp-step, .lp-next { max-width: 100%; min-width: 0; }
+  .eq-info__text { overflow-wrap: anywhere; }
+}
+.type-card__badge { font-size: 10.5px; }
+.pd-cta a { max-width: 100%; }
+@media (max-width: 1100px) { .pd-cta a { white-space: normal; } .pd-cta--glass p { min-width: 0; } .pd-cta--glass a { flex: 0 1 auto; padding: 14px 22px; } }
+</style>
+<style id="mob-logo">
+@media (max-width: 860px) {
+  .brand-fixed, .brand { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 4px 14px rgba(20,22,28,.10); padding: 4px 4px 2px; box-sizing: content-box; }
+  .brand-fixed img, .brand img { filter: none !important; }
+  .brand-fixed { left: 12px !important; top: 10px !important; }
+}
 </style>
 <script id="rsp-js">
 (function () {
@@ -1524,6 +1553,15 @@ document.querySelectorAll('.subtoggle').forEach(function (b) {
 @media (min-width: 1181px) {
   .brand-fixed { left: calc(163px * var(--s) - var(--brand-w) / 2); }
 }
+</style>
+<style id="pd-manual-v2">
+  .pd-know .pd-list { padding: 28px 30px; }
+  .pd-know__lead { font-size: 16px; line-height: 1.65; color: var(--ink); font-weight: 600; margin-bottom: 16px; }
+  .pd-know .pd-list ul { gap: 12px; }
+  .pd-cta-only { display: flex; justify-content: center; padding: 6px 0 4px; }
+  .pd-cta-only a { display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: #fff; font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 999px; box-shadow: 0 8px 22px rgba(225, 29, 42, .28); transition: background .2s, transform .2s, box-shadow .2s; }
+  .pd-cta-only a:hover { background: var(--red-hov, #c4121f); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(225, 29, 42, .34); }
+  .pd-cta-only a svg { width: 18px; height: 18px; }
 </style>
 </body>
 </html>
