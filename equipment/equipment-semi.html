@@ -971,6 +971,8 @@
   .pd-steps b { display: block; color: var(--ink); font-weight: 700; }
   .pd-aside__note { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; color: var(--ink); border-top: 1px solid var(--line-soft); }
   .pd-aside__note span { color: var(--red); }
+  .pd-aside__rec { margin-top: auto; padding-top: 14px; font-size: 17px; line-height: 1.45; font-weight: 700; color: var(--ink); }
+  .pd-aside__rec + .pd-aside__note { margin-top: 12px; }
   @media (max-width: 1280px) { .pd-models--2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .pd-aside { grid-column: 1 / -1; } }
   .pd-models--2 .pd-model h3 { font-size: 20px; }
   .pd-models--2 .pd-model__photo { aspect-ratio: 1/1; } .pd-models--2 .pd-model__photo img { inset: 26px; width: calc(100% - 52px); height: calc(100% - 52px); }
@@ -1292,11 +1294,12 @@ html { scrollbar-gutter: stable; }
         <li class="pd-aside pd-card">
           <h2>Как работают машины</h2>
           <ol class="pd-steps">
-            <li><span><b>Ориентация и разделение</b>Узел ориентирует капсулы и разделяет крышки и корпуса.</span></li>
+            <li><span><b>Ориентация и разделение</b>Узел ориентирует капсулы, вставляя их в отверстия форматной части и отделяя тело капсулы от крышки.</span></li>
             <li><span><b>Наполнение порошком</b>Полнообъёмное дозирование под обрез тела капсулы; порошки, пеллеты, гранулы.</span></li>
-            <li><span><b>Закрывание капсул</b>Самая критичная операция выполняется в вертикальном положении, автоматически.</span></li>
+            <li><span><b>Закрывание капсул и выброс в сборник готовой продукции</b>Самая критичная операция выполняется в вертикальном положении капсул автоматически.</span></li>
           </ol>
-          <p class="pd-aside__note"><span>Рекомендуются производителям БАД.</span> Капсулы размеров 000 – 5, вакуумный насос в комплекте.</p>
+          <p class="pd-aside__rec">Рекомендуются производителям БАД.</p>
+          <p class="pd-aside__note">Для капсул размеров 000 – 5, вакуумный насос в комплекте.</p>
         </li>
       </ul>
     </section>
