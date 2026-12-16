@@ -1297,10 +1297,10 @@ html { scrollbar-gutter: stable; }
         <h2>Описание</h2>
         <p>В моделях серии NJP реализованы улучшения узлов, влияющие на качество работы. В частности, использована улучшенная версия соединительной муфты мод. 100DS: она обеспечивает больший крутящий момент, стабильность работы и увеличенный межсервисный интервал.</p><p>Центральная турель имеет компактную конструкцию, защищённую от попадания порошка; на рычагах крепления сегментов установлены уплотнения, не допускающие попадания смазки на рабочий стол. Используется подшипник сухого типа, не требующий регулярного обслуживания.</p><p>Подающий бункер для порошка оснащён регулируемой заслонкой типа «бабочка» со встроенным вибратором — это облегчает подачу плохосыпучих продуктов. Встроенный аспиратор собирает просыпавшийся порошок (например, если тело капсулы отсутствует в нижнем сегменте) и направляет его на узел фильтрации для повторного использования.</p>
       </div>
-      <div class="pd-list pd-card">
+      <div class="pd-col"><div class="pd-list pd-card">
         <h2>Особенности</h2>
         <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Улучшенная соединительная муфта мод. 100DS</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Турель, защищённая от попадания порошка</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Подшипник сухого типа без регулярного обслуживания</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Бункер с регулируемой виброзаслонкой</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Встроенный аспиратор порошка</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Очистка отверстий сегментов сжатым воздухом</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Соответствие ISO 9001 и GMP</span></li></ul>
-      </div>
+      </div><div class="pd-service pd-card"><span class="pd-service__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><p>Мы осуществляем пусконаладку и&nbsp;сервисное обслуживание автоматического оборудования серии NJP</p></div></div>
     </section>
 
     <section class="pd-block" aria-labelledby="pd-gal-title">
@@ -1610,5 +1610,13 @@ document.querySelectorAll('.sidebar .subrow__txt').forEach(function (t) {
   t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
 });
 </script>
+<style id="pd-service">
+.pd-col{display:grid;gap:16px;align-content:start;min-width:0}
+.pd-service{display:flex;align-items:center;gap:20px;padding:24px 28px}
+.pd-service__ico{flex:none;display:grid;place-items:center;width:58px;height:58px;border:1.5px solid var(--red);border-radius:50%;color:var(--red)}
+.pd-service__ico svg{width:27px;height:27px}
+.pd-service p{font-size:17px;line-height:1.5;font-weight:700;color:var(--ink);margin:0}
+@media (max-width:520px){.pd-service{padding:20px;gap:16px}.pd-service p{font-size:15.5px}}
+</style>
 </body>
 </html>
